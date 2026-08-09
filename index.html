@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dharmik Gaming</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background-color: #111;
+            color: white;
+            text-align: center;
+        }
+
+        header {
+            background-color: #222;
+            padding: 25px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 40px;
+        }
+
+        .box {
+            margin: 30px auto;
+            padding: 25px;
+            max-width: 500px;
+            background-color: #222;
+            border-radius: 15px;
+        }
+
+        .box img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 15px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        a {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🎮 Dharmik Gaming</h1>
+        <p>Welcome to my gaming world!</p>
+    </header>
+
+    <div class="box">
+        <img src="gaming.png" alt="Gaming image">
+        <h2>🔥 Free Fire</h2>
+        <p>Watch my gaming videos and follow my journey.</p>
+
+        <button onclick="showMessage()">Follow Me</button>
+
+        <p id="message"></p>
+    </div>
+
+    <p>
+        <a href="index.html">⬅️ Back to Home</a>
+    </p>
+
+    <script>
+        function showMessage() {
+            document.getElementById("message").innerHTML =
+                "Thanks for supporting me! 🎉";
+        }
+    </script>
+
+</body>
+</html>
