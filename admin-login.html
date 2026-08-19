@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FF Esports Admin Login</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 30px;
+      background: #0b0f14;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .box {
+      max-width: 400px;
+      margin: 80px auto;
+      background: #161d26;
+      padding: 25px;
+      border-radius: 15px;
+    }
+
+    h1 {
+      color: #ffb000;
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 14px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #ffb000;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    #message {
+      text-align: center;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+
+  <h1>🔥 FF Esports</h1>
+
+  <h2>Admin Login</h2>
+
+  <input
+    type="email"
+    id="email"
+    placeholder="Admin Email"
+  >
+
+  <input
+    type="password"
+    id="password"
+    placeholder="Password"
+  >
+
+  <button id="loginBtn">🔐 Login</button>
+
+  <p id="message"></p>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+<script>
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDLqO-bu2CUPAB3dTVtnvVUnoC38GsNZnw",
+  authDomain: "ff-esports-f71d3.firebaseapp.com",
+  projectId: "ff-esports-f71d3",
+  storageBucket: "ff-esports-f71d3.firebasestorage.app",
+  messagingSenderId: "182040467475",
+  appId: "1:182040467475:web:1f9ceb7fe1ec2788547e6"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+
+document.getElementById("loginBtn").addEventListener("click", async () => {
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    document.getElementById("message").textContent =
+      "⚠️ Enter email and password.";
+    return;
+  }
+
+  try {
+    await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+
+    await auth.signInWithEmailAndPassword(email, password);
+
+    window.location.replace("admin.html");
+
+} catch (error) {
+    document.getElementById("message").textContent =
+        "❌ Login failed: " + error.message;
+}
+
+});
+
+</script>
+
+</body>
+</html>
